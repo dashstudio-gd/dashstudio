@@ -50,7 +50,12 @@ workspace-default-features = "allow"
 external-default-features = "allow"
 allow = []
 deny = []
-skip = []
+# Known duplicates in gdlib's dependency tree
+skip = [
+    { crate = "base64@0.22.1" },
+    { crate = "windows-link@0.2.1" },
+    { crate = "windows-sys@0.61.2" },
+]
 skip-tree = []
 
 [sources]
