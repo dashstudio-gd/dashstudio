@@ -1,0 +1,50 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/dashstudio-gd/dashstudio"
+
+[workspace.dependencies]
+dash-core = { path = "crates/dash-core" }
+dash-sim = { path = "crates/dash-sim" }
+dashscript = { path = "crates/dashscript" }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "deny"
+clone_on_ref_ptr = "warn" # Personal preference
+dbg_macro = "warn"
+todo = "warn"
+
+# Some nursery lints, trying them out, if annoying will remove.
+collection_is_never_read = "warn"
+debug_assert_with_mut_call = "warn"
+fallible_impl_from = "warn"
+large_stack_frames = "warn"
+use_self = "warn"
+
+# Might revisit these but for early dev, unneeded.
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+struct_excessive_bools = "allow"
+
+# Just for super early dev
+[workspace.lints.cargo]
+unused_workspace_dependencies = "allow"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
